@@ -1,56 +1,47 @@
-# SimpleBooster
-SimpleBooster
-A simple Windows utility for cleaning and optimizing your PC.
-SimpleBooster is a Windows desktop application designed to help users maintain their computers through convenient cleaning tools and system optimization options.
-Our goal is to make PC maintenance accessible, straightforward, and easy to use.
-Overview
-SimpleBooster brings useful PC maintenance tools together in one simple interface.
-Instead of navigating through multiple Windows settings and utilities, users can access supported cleaning and optimization features directly from SimpleBooster.
-Features
-The application currently includes:
-RAM Cleaner — Cleans RAM to help manage memory usage.
-Temporary Files Cleaner — Removes supported temporary files.
-Recycle Bin Cleaner — Helps clear the Windows Recycle Bin.
-Windows Logs Cleaner — Cleans supported Windows log files.
-PC Settings — Provides access to available PC settings.
-Windows Optimization — Provides supported Windows optimization options.
-Feature availability may depend on the application version and Windows configuration.
-Screenshots
-Application screenshots will be added here.
-<!-- Add genuine SimpleBooster application screenshots here. -->
-System Requirements
-Operating System: Windows (supported versions to be specified).
-Architecture: To be confirmed.
-Storage: Depends on the application build.
-Administrator permissions: May be required for certain operations.
-Installation
-Open the official SimpleBooster download page.
-Download the latest available release.
-Run the installer or executable.
-Follow the installation instructions, if applicable.
-Launch SimpleBooster.
-Current Version
-Version: v3.6
-Check the official release information for the latest version.
-Project Links
-Official Website: https://simple-booster.vercel.app
-Telegram Channel: https://t.me/smplbstr
-Development
-SimpleBooster is actively developed with the goal of providing a convenient and accessible Windows maintenance utility.
-We continuously work on improving the application, refining existing functionality, and fixing bugs.
-Feedback & Bug Reports
-Found a bug or have an idea for improvement?
-Please use the GitHub Issues section to report problems and suggest improvements.
-When reporting a bug, include:
-Windows version.
-SimpleBooster version.
-Description of the problem.
-Steps to reproduce the issue.
-Screenshots, if relevant.
-Disclaimer
-SimpleBooster modifies or cleans selected Windows files and settings through its available tools.
-Some operations may require administrator permissions.
-Always review cleaning operations before proceeding. The developers are not responsible for data loss resulting from improper use.
-License
-The license for this project has not yet been specified.
-SimpleBooster — Your PC. At its best.
+# Ultimate PC Optimizer
+
+A free, local-first Windows desktop utility built with C# and WPF on .NET 8. The redesigned interface uses a dark theme and grouped navigation. It has no ads, subscriptions, telemetry, or third-party runtime packages.
+
+## What works
+
+- Dashboard: one-second system CPU history; physical RAM use and available memory; Windows drive used/free space; Windows version, processor identifier, and uptime; a clearly qualified resource-headroom indicator and live recommendations.
+- PC Optimization: read-only process working-set list. It never stops processes. Recommendations direct users to review apps they recognize.
+- Gaming: opens Windows Game Mode and Game Bar settings. CPU and memory readings link back to the dashboard.
+- Cleaner: previews and removes accessible files in the current user's temporary folders. Cleanup requires confirmation; locked/inaccessible files are skipped. The Recycle Bin is only opened, not emptied. Browser caches are untouched.
+- App Manager: reads installed desktop application names, publishers, and versions from uninstall registry entries; supports search; asks before opening Windows' Programs and Features. The app never uninstalls software itself.
+- Startup Manager: opens Windows Startup apps settings; this app does not change startup entries.
+- Security: asks Microsoft Defender's installed command-line engine to run quick, full, or selected-folder scans where available. Full scan requires confirmation. The app does not replace antivirus or disable protection. Follow results in Windows Security.
+- Windows Tweaks: opens Windows settings for Game Mode, Game Bar, and background app permissions. Other system tweaks are identified as unavailable here.
+- System Restore: opens Windows System Protection and Recovery. This build does not create restore points or apply system-level tweaks.
+- Settings: shows app/system information and permission behavior. Dark theme is currently the only app theme.
+
+GPU model/load, temperatures, FPS overlay, startup-entry editing, power plan/service/registry tweaks, Defender scan progress/results inside this app, browser cleanup, duplicate-file scanning, install dates, app size, per-folder storage analysis, and rollback journaling are not implemented. The UI marks unavailable data and actions directly; it does not substitute estimates or fake toggles.
+
+## Build
+
+Requirements: Windows 10 or 11 and the .NET 8 SDK.
+
+dotnet build .\UltimatePcOptimizer\UltimatePcOptimizer.csproj -c Release
+
+Publish a self-contained x64 executable:
+
+dotnet publish .\UltimatePcOptimizer\UltimatePcOptimizer.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true
+
+For ARM64, change the runtime identifier to win-arm64. No MSI/installer is included. The executable is unsigned.
+
+## Dependencies
+
+- .NET 8 Windows Desktop/WPF (bundled by self-contained publish).
+- Windows APIs, registry, and shell.
+- Optional Microsoft Defender MpCmdRun.exe supplied by Windows Defender.
+- No NuGet packages.
+
+## Safe manual checks
+
+1. Open each sidebar section and confirm the title/description and controls match its function.
+2. Watch Dashboard values update; compare memory and CPU with Task Manager. GPU, temperature, and FPS should remain visibly unavailable.
+3. Use App Manager search and refresh; select an entry and open Windows' app list only if desired. Cancel the confirmation to verify no uninstaller launches.
+4. In Cleaner, run Preview space. For a cleanup check, review the confirmation carefully; cleanup only targets the current user's temporary folders.
+5. In Security, verify whether Defender is found. Quick/full/custom scans can trigger Windows Defender remediation under Windows' protection policy. Full scan asks for confirmation.
+6. Open Game Mode, Startup apps, Background permissions, System Protection, and Recovery settings and confirm Windows owns their controls.
+7. Resize the window down to its minimum size and maximize it; content should remain scrollable and the metric cards reflow.
